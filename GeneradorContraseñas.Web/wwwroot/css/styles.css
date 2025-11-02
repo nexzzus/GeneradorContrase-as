@@ -1,0 +1,316 @@
+
+/* Variables */
+:root {
+    --primary-color: #15ccbe;
+    --primary-dark: #0f988e;
+    --secondary-bg: #f5f5f5;
+    --success-color: #38c172;
+    --copy-color: #556ee6; /* Color azul para la acción de copiar */
+}
+
+/* Aplicar a todo el body para centrar el div principal */
+body {
+    display: flex;
+    justify-content: center; /* centra horizontalmente */
+    align-items: center; /* centra verticalmente */
+    height: 100vh; /* altura de la ventana */
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--secondary-bg);
+    transition: background-color 0.3s;
+}
+
+/* Card principal */
+.card {
+    width: 90%; /* ocupa el 90% de la pantalla */
+    max-width: 450px; /* límite máximo */
+    background-color: #ffffff;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* espacio entre elementos */
+    border: 1px solid #eee;
+}
+
+/* Input container */
+.input-container {
+    position: relative;
+    margin: 20px 0;
+}
+
+/* Input field (Longitud) */
+.input-field {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+/* Input label */
+.input-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 16px;
+    color: #999;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Input highlight */
+.input-highlight {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+/* Input field:focus styles */
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label {
+    top: -20px;
+    font-size: 12px;
+    color: var(--primary-dark);
+}
+
+.input-field:focus + .input-label + .input-highlight {
+    width: 100%;
+}
+
+/* --- Checkbox Custom Styles --- */
+.container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    font-size: 16px;
+    user-select: none;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.container:hover {
+    background-color: #f0f0f0;
+}
+
+/* Hide the default checkbox */
+.container input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+/* The checkmark container (the visible box) */
+.checkmark {
+    position: relative;
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    margin-right: 15px; /* Space between box and text */
+    transition: all 0.2s;
+}
+
+/* On mouse-over, add a light border color */
+.container input:checked ~ .checkmark {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(21, 204, 190, 0.3);
+}
+
+/* Create the checkmark (hidden by default) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 1px;
+    width: 5px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Show the checkmark when checked */
+.container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* --- Button Styles (Generar) --- */
+.button-with-icon {
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--primary-dark);
+    font-family: inherit;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    text-align: center;
+    width: 100%; /* Make it full width */
+    height: 45px;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 6px;
+    outline: none;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    box-shadow: inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 3px 0 var(--primary-dark),
+    0 3px 2px rgba(0, 0, 0, 0.2);
+    background: var(--primary-color);
+    color: white;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+    transition: all 150ms ease-in-out;
+    margin-top: 10px;
+}
+
+.button-with-icon .icon {
+    margin-right: 8px;
+    width: 20px;
+    height: 20px;
+    transition: all 0.2s ease-in-out;
+}
+
+.button-with-icon:hover {
+    background: var(--primary-dark);
+    box-shadow: inset 0 30px 30px -15px rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 3px 0 #08554f,
+    0 2px 1px rgba(0, 0, 0, 0.1);
+}
+
+.button-with-icon:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 16px 2px -15px rgba(0, 0, 0, 0),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 1px 20px rgba(0, 0, 0, 0.1),
+    0 0 0 var(--primary-dark),
+    0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* --- Password Result Section --- */
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.result label {
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* Contenedor del input y el botón de copiar */
+.password-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.password-display .input-field {
+    /* Estilos para el campo de contraseña */
+    flex-grow: 1;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    padding: 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    text-align: center;
+    /* Sobrescribe el estilo base del input-field para el resultado */
+    border-bottom: 1px solid #ddd;
+    padding: 8px 10px;
+}
+
+/* --- Copy Button Style --- */
+.copy-button {
+    height: 40px;
+    min-width: 40px; /* Asegura que el botón no se haga muy pequeño */
+    padding: 0 10px;
+    background-color: var(--copy-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.15s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Evita que el botón se encoja */
+}
+
+.copy-button:hover {
+    background-color: #435ebc;
+}
+
+.copy-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* Icono de copiar (SVG) */
+.copy-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none; /* Lucide icons are stroke only */
+}
+
+/* --- Notification Toast Styles --- */
+#notification-toast {
+    position: fixed;
+    bottom: 20px;
+    right: -300px; /* Hidden off-screen initially */
+    background-color: var(--success-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transition: right 0.5s ease-out, opacity 0.5s ease-out;
+    z-index: 1000;
+}
+
+#notification-toast.show {
+    right: 20px; /* Slide in */
+    opacity: 1;
+}
+
+#notification-toast .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 0 5px;
+    line-height: 1;
+}

@@ -1,0 +1,195 @@
+@model PasswordModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generar Contraseña</title>
+    <link rel="stylesheet" href="~/css/styles.css">
+</head>
+<body>
+
+<div class="card">
+    <form asp-action="Index" method="POST">
+        <div class="form-floating">
+            <label class="container">
+                <input type="checkbox" asp-for="UseCapital"/>
+                <div class="checkmark"></div>
+                Letras mayúsculas
+            </label>
+        </div>
+        <div class="form-floating">
+            <label class="container">
+                <input type="checkbox" asp-for="UseSmall"/>
+                <div class="checkmark"></div>
+                Letras minúsculas
+            </label>
+        </div>
+        <div class="form-floating">
+            <label class="container">
+                <input type="checkbox" asp-for="UseNumber"/>
+                <div class="checkmark"></div>
+                Números
+            </label>
+        </div>
+        <div class="form-floating">
+            <label class="container">
+                <input type="checkbox" asp-for="UseSymbol"/>
+                <div class="checkmark"></div>
+                Símbolos
+            </label>
+        </div>
+        <div class="input-container">
+            <input asp-for="Length" placeholder="8-20" class="input-field" type="text" id="length-input">
+            <label for="length-input" class="input-label">Longitud</label>
+            <span class="input-highlight"></span>
+        </div>
+
+        <button class="button-with-icon" type="submit">
+            <svg
+                class="icon"
+                id="Play"
+                viewBox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    class="color000000 svgShape"
+                    fill="#ffffff"
+                    d="M12 39c-.549 0-1.095-.15-1.578-.447A3.008 3.008 0 0 1 9 36V12c0-1.041.54-2.007 1.422-2.553a3.014 3.014 0 0 1 2.919-.132l24 12a3.003 3.003 0 0 1 0 5.37l-24 12c-.42.21-.885.315-1.341.315z"
+                ></path>
+            </svg>
+            <span class="text">Generar</span>
+        </button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Password))
+    {
+        <!-- Contraseña generada con el botón de copiar -->
+        <div class="result" data-password-present="true">
+            <label>Contraseña generada:</label>
+            <div class="password-display">
+                <input type="text" value="@Model.Password" readonly class="input-field" id="password-output"/>
+                <button class="copy-button" type="button" onclick="copyPassword()">
+                    <!-- Icono de Copiar (Lucide icon) -->
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        class="pointer-events-none"
+                    >
+                        <rect width="24" height="24"></rect>
+                        <rect
+                            x="4"
+                            y="8"
+                            width="12"
+                            height="12"
+                            rx="1"
+                            stroke="#000000"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        ></rect>
+                        <path
+                            d="M8 6V5C8 4.44772 8.44772 4 9 4H19C19.5523 4 20 4.44772 20 5V15C20 15.5523 19.5523 16 19 16H18"
+                            stroke="#000000"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-dasharray="2 2"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Placeholder para JavaScript para saber si debe mostrar el toast -->
+        <div style="display: none;" data-password-present="false"></div>
+    }
+
+</div>
+
+<!-- The Notification Toast -->
+<div id="notification-toast">
+    <span id="toast-message"></span>
+    <button class="close-btn" onclick="hideToast()">×</button>
+</div>
+
+<script>
+    // Referencias al toast y al estado del modelo
+    const toast = document.getElementById('notification-toast');
+    const toastMessage = document.getElementById('toast-message');
+    const passwordPresent = document.querySelector('[data-password-present="true"]');
+
+    @*
+     * Muestra el mensaje de notificación (toast).
+     * @param {string} message - Mensaje a mostrar.
+     * @param {string} color - Color de fondo del toast
+     *@
+
+    function showToast(message, color = 'var(--success-color)') {
+        if (!toast || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toast.style.backgroundColor = color;
+        toast.classList.add('show');
+
+        // Esconder automáticamente después de 4 segundos
+        setTimeout(() => {
+            hideToast();
+        }, 4000);
+    }
+
+    /**
+     * Oculta el mensaje de notificación (toast).
+     */
+    function hideToast() {
+        if (!toast) return;
+        toast.classList.remove('show');
+    }
+
+    /**
+     * Copia la contraseña generada al portapapeles.
+     */
+    function copyPassword() {
+        // Asegúrate de usar el ID correcto para el campo de contraseña
+        const passwordField = document.getElementById('password-output');
+
+        if (!passwordField) {
+            console.error("No se encontró el campo de contraseña.");
+            showToast("Error al intentar copiar.", 'red');
+            return;
+        }
+
+        // Seleccionar y copiar el texto del input
+        try {
+            passwordField.select();
+            passwordField.setSelectionRange(0, 99999); // Para móviles
+
+            // Usamos document.execCommand('copy') por si navigator.clipboard no está disponible
+            document.execCommand('copy');
+
+            showToast("Contraseña copiada al portapapeles", 'var(--copy-color)'); // Muestra notificación de copiado
+        } catch (err) {
+            console.error('Fallo al copiar texto: ', err);
+            showToast("Error: No se pudo copiar automáticamente.", 'red');
+        }
+    }
+
+    // Si la variable de Razor indica que hay una contraseña (es decir, acabamos de generar una)
+    if (passwordPresent) {
+        window.onload = () => {
+            // Muestra la notificación de generación cuando la página carga después del POST
+            showToast("Contraseña generada con éxito");
+        };
+    }
+</script>
+
+</body>
+</html>
